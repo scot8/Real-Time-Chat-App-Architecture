@@ -1,5 +1,4 @@
 # The use case chosen is a Real-Time chat application.  
-This reason for choosing the Chat application is that I have built an AI powdered (model from internet) Web-based chat app not just I have built multiple backend API’s in Spring Boot and NodeJS.
 
 ## Section 1: REST and GraphQL for Data Requests and Updates  
 REST (Representational State Transfer) is a commonly used approach for API structure, where the available resources (data) are operated upon through different HTTP methods.  
