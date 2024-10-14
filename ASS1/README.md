@@ -92,7 +92,7 @@ Mutation {
 ```
 
 ## GraphQL vs REST Analysis from the Above Example
-- From the above example, we can clearly see that when it comes to REST, we would have to create multiple endpoints for different sets of operations. In GraphQL, we just need to create a single endpoint for all operations.
+- Sp, from the above example, we can clearly see that when it comes to REST, we would have to create multiple endpoints for different sets of operations. In GraphQL, we just need to create a single endpoint for all operations.
 - In REST, it can lead to over-fetching and under-fetching, but in GraphQL, we can easily avoid this issue.
 
 ---
