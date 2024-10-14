@@ -99,3 +99,38 @@ Mutation {
 - In REST, it can lead to over-fetching and under-fetching, but in GraphQL, we can easily avoid this issue.
 
 ---
+
+## Section 2: WebSockets for Real-time Communication
+
+**WebSocket’s CHAT APP ARCHITECTURE** (this is an approx. answer):
+
+1. **First:** We create a WebSocket server  
+   ```javascript
+   const socket = new WebSocket();
+   ```
+
+2. **Second:** Sending messages to the server. We’re going to use JSON and `stringify` here:  
+   ```javascript
+   socket.send(JSON.stringify({ sender: 'Rohan Scott', content: 'Hello Websocket!', messageType: 'first message' }));
+   ```
+   The message type can be defined using a switch so that we can state conditions like when the user is typing and stuff.
+
+3. **Third:** Using `socket.onmessage`, we try to listen for messages from the server.
+
+4. **Fourth:** Finally, we broadcast the messages to all the connected clients.
+
+The way WebSockets handle real-time communication is that it allows two-way communication between a client and server, i.e., from the browser to the WebSocket server.  
+From the above example, it's evident that as soon as it receives messages directly pushed to the server, later the server can instantly send the message to all connected clients.
+
+### The key advantages of WebSockets are below:
+- Connects using handshakes
+- Both directions, which allow data to be sent and received at the same time.
+
+### Reasons
+
+|                | REST                                             | GRAPHQL                                         | WEBSOCKETS                                                   |
+|----------------|--------------------------------------------------|------------------------------------------------|-------------------------------------------------------------|
+| Connection Model | Each is an individual request and response, and the connection will be closed after the response is finished. | This is similar to REST but does have options for real-time updates. | Keeps the connection open to support two-way communication all the time. |
+| Real-time data flows. | REST needs repeated requests, which might again be slow and inefficient | GraphQL can handle real-time updates, but initial data would still come in separate requests. | WebSockets notify the client with instantaneous updates like if it were almost there. |
+| Efficiency      | REST shouldn't be very efficient in getting real-time updates simply because of repeated requests. | Presents itself much more efficiently than REST to get data but is less good for real-time updates than WebSockets. | WebSockets prove to be very efficient with real-time updates because they keep the connection always open. |
+
