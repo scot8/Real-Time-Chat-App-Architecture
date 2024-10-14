@@ -8,12 +8,15 @@ Some examples of HTTP methods along with code from the project are as below. (CH
 **GET:** A request made to retrieve data; for example, to fetch the history of chats.  
 Example: How If might look in a chat app.  
 **Endpoint:** /show messages - Gives all messages  
-**INSERT IMAGE 1 HERE**
+![image1](https://github.com/user-attachments/assets/22802158-ac27-426f-a86f-56c14c469afa)
 
 **POST:** You make this request whenever you want to create a new set of data.  
 Example: Sending a new message;  
 **Endpoint:** /new message  
-**INSERT IMAGE 1 HERE**
+
+![image2](https://github.com/user-attachments/assets/d171eef4-2823-46fd-bae2-201eb76e4b66)
+
+
 
 **PUT:** We use an endpoint whenever we want to make changes to existing data. One best example is the edit feature in messages after sending it.  
 Example: It would have an ID or something stored with the message that we can relocate in the database and make changes.  
