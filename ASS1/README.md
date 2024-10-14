@@ -134,3 +134,34 @@ From the above example, it's evident that as soon as it receives messages direct
 | Real-time data flows. | REST needs repeated requests, which might again be slow and inefficient | GraphQL can handle real-time updates, but initial data would still come in separate requests. | WebSockets notify the client with instantaneous updates like if it were almost there. |
 | Efficiency      | REST shouldn't be very efficient in getting real-time updates simply because of repeated requests. | Presents itself much more efficiently than REST to get data but is less good for real-time updates than WebSockets. | WebSockets prove to be very efficient with real-time updates because they keep the connection always open. |
 
+
+---
+
+## Section 3: Technology Recommendation and Justification
+
+In my opinion, I would use a combination of GraphQL + WebSockets. The main reason behind this approach is to make my app efficient and scalable. (Honestly speaking, I haven’t used both these technologies before, so using them is going to improve me.)
+
+- **GraphQL** allows clients to precisely request what they need (user profiles, chat room details, message history) with a single query request. In this way, over-fetching, which is a common REST case of unnecessarily large amounts of data, is avoided.
+  
+- **WebSockets** keep an open connection alive between the client and the server, resulting in real-time updates. Such functionality is of utmost necessity, especially in any chat system where instant delivery of messages is expected by a user.
+
+### Justification for Choosing GraphQL + WebSockets Considering Factors:
+
+1. **Handling Complex Data**
+   - **GraphQL:** Within a chat application, a user may fetch multiple types of data in a single view, such as user profile, message history, or room information. It allows us to fit the request to the actual data we need, avoiding over-fetching and under-fetching.
+   - For instance, when a user opens a chat, they may need only the last 25-40 messages. With GraphQL, it's simple enough to just request those 25-40 messages and the user details in a single request to the server.
+   - Especially in chat apps, where users may belong to a multitude of conversations, they can pull only the data of interest.
+   - **Benefit:** Makes data fetching easier and reduces the amount of data sent.
+
+2. **Real-Time Updates**
+   - **WebSockets:** Maintain a connection open between the client and server, allowing constant two-way communication. It was made especially for real-time features, like the instant receipt of new messages, or knowing when someone is typing from the perspective of a chat app (e.g., the typing feature we have seen in Instagram, Teams, etc.).
+   - **Benefit:** With it, information gets fed right in, making the application feel speedy and reactive; something that is very important in a chat environment.
+
+3. **Scalability**
+   - **GraphQL:** is very adaptable, making it capable of managing complex data efficiently by strictly calling forth data that is required. This reduces the burden on the server end.
+   - The adage is that the more users, rooms, and messages there are on a chat app, the better the combination of GraphQL and WebSockets scales. GraphQL serves to reduce unnecessary data loads while WebSockets serve as a substitute for annoying polling, making it simple to scale with incoming real-time interactions.
+   - **Benefits:** It works well for applications that deal with huge data or user activities since it does not slow down with growth.
+
+4. **Ease of Use for Developers**
+   - **GraphQL** simplifies API requests by reducing multiple queries into one, making for a more coherent and manageable code as the application grows.
+   - **WebSockets** enable efficient real-time communication without requiring the developer to implement complex polling or continuous HTTP requests.
