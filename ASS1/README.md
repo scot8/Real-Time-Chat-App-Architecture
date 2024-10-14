@@ -1,4 +1,4 @@
-**Use case chosen is a Real Time chat application.**
+# Use case chosen is a Real Time chat application.
 
 This reason for choosing the Chat application is that I have built a AI powdered (model from internet) Web based chat app not just I have built multiple backend API’s in spring boot and NodeJS.
 
