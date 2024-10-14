@@ -5,7 +5,7 @@ This reason for choosing the Chat application is that I have built a AI powdered
 
 REST (Representational State Transfer) is a commonly used approach for API structure, where the available resources (data) are operated upon through different HTTP methods.
 
-Some examples of HTTP methods along with code from project are as below. (CHAT APP REST ARCHIETCTURE)
+** Some examples of HTTP methods along with code from project are as below. (CHAT APP REST ARCHIETCTURE) **
 
 GET: A request made to retrieve data; for example, to fetch past history of chats.
 
