@@ -1,7 +1,7 @@
 # The use case chosen is a Real-Time chat application.  
 This reason for choosing the Chat application is that I have built an AI powdered (model from internet) Web-based chat app not just I have built multiple backend API’s in Spring Boot and NodeJS.
 
-### Section 1: REST and GraphQL for Data Requests and Updates  
+## Section 1: REST and GraphQL for Data Requests and Updates  
 REST (Representational State Transfer) is a commonly used approach for API structure, where the available resources (data) are operated upon through different HTTP methods.  
 Some examples of HTTP methods along with code from the project are as below. (CHAT APP REST ARCHIETCTURE)
 
@@ -28,3 +28,71 @@ Example: Deleting an existing message.
 - It can work with various layers such as load balancers or proxies etc.
 
 The biggest problem with this scenario is that since it’s a chat app, it will require us to call APIs every time we want to use the function. To avoid this, we can use something better that will be efficient in the long run, i.e., GraphQL.
+
+---
+
+## GraphQL
+
+GraphQL provides the client with the capability to request only the data it needs in one request. It uses a single API endpoint but enables the client to specify how the queries shall be treated.  
+Now, if the chat app were to be made, endpoints would look like this:
+
+These two basic concepts are called Queries and Mutations.  
+- **Queries** fetch data, very similar to GET in REST. They can retrieve chat messages or single-user messages.  
+- **Mutations**, on the other hand, are used to modify data, similar to PUT and DELETE in REST.  
+- In some cases, we also have something called **Subscription**.
+
+(GraphQL CHAT APP ARCHITECTURE)
+
+### Example of QUERY
+```graphql
+Query {
+  Messages {
+    Id
+    Message
+    Sender
+    Time
+  }
+}
+```
+
+### Example of MUTATION
+```graphql
+Mutation {
+  SendMessage(Message: "Hey GraphQL", Sender: "Rohan Scott") {
+    Id
+    Message
+    Sender
+    Time
+  }
+}
+```
+
+### Example of updating a message:
+```graphql
+Mutation {
+  updateMessage(Id: "Id", Message: "Hey GraphQL, the real here") {
+    Id
+    Message
+    Sender
+    Time
+  }
+}
+```
+
+### Example of deleting a message:
+```graphql
+Mutation {
+  deleteMessage(Id: "Id") {
+    Id
+    Message
+    Sender
+    Time
+  }
+}
+```
+
+## GraphQL vs REST Analysis from the Above Example
+- From the above example, we can clearly see that when it comes to REST, we would have to create multiple endpoints for different sets of operations. In GraphQL, we just need to create a single endpoint for all operations.
+- In REST, it can lead to over-fetching and under-fetching, but in GraphQL, we can easily avoid this issue.
+
+---
