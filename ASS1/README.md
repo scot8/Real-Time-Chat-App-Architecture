@@ -164,3 +164,13 @@ In my opinion, I would use a combination of GraphQL + WebSockets. The main reaso
 4. **Ease of Use for Developers**
    - **GraphQL** simplifies API requests by reducing multiple queries into one, making for a more coherent and manageable code as the application grows.
    - **WebSockets** enable efficient real-time communication without requiring the developer to implement complex polling or continuous HTTP requests.
+
+---
+
+## References
+
+1. ChatGPT. (2024). [Chatgpt.com](https://chatgpt.com/c/670a4176-e274-8003-81db-7de841479164)
+
+2. Build software better, together. (2024). [GitHub](https://github.com/copilot)
+
+--- 
